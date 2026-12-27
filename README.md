@@ -1,50 +1,104 @@
-<h1 align="center" style="font-size: 52px;" ><img height=30 src="https://user-images.githubusercontent.com/43790152/136710076-c634d2bf-fdfa-439c-9696-c87a7d6b0f2d.jpg"> Amaan - You Deserve to be Safe!</h1>
+<h1 align="center"><img height="36" src="assets/logo.png" alt=""> Amaan</h1>
+<p align="center"><b>You deserve to be safe!</b><br>
+A free women's safety app. One tap, or a hard shake with the screen off, tells the people you trust that you need help and where you are.</p>
 
-This is Hackfair 2.0 Submission where team from Google DSC COMSATS University Islamabad developed a women safety app and played their part in women rights and empowerment.
+<p align="center"><img src="docs/screens.webp" alt="Amaan's home screen, SOS countdown, Get Home Safe, settings and fake call"></p>
 
-###  🔽[Download][download] Android APK (TESTING)
+## What it does
 
-<br>
+| | |
+|---|---|
+| **SOS** | Tap the button, and after a five second countdown your contacts get a text with a map link. You see who it reached. A PIN is needed to end it. |
+| **Safe Shake** | Shake the phone hard to send the SOS. Works with the app closed and the screen off. |
+| **Get Home Safe** | One person gets your location every 5, 15 or 30 minutes until you say you are home. |
+| **Safe Audio** | Records sound during an SOS. Recordings stay on the phone until you share or delete them. |
+| **Emergency numbers** | Police, ambulance and fire for more than 200 countries. The app follows the country you are in, also when you travel. |
+| **Fake call** | Your phone rings, so you have a reason to leave. |
+| **Safe places** | Finds the nearest police station, hospital, pharmacy or bus stop. |
 
-<img src="https://user-images.githubusercontent.com/43790152/136709012-5e27b2f9-06d6-40fc-8ed0-26d67818e204.png">
+There is no account, no server, no tracking and no adverts.
 
-## ⚠️ Problem Statement
-Unfortunately, over time, violence against the fair sex has been intensified which resulted in an obstacle for them to prosper and grow equitably. Women comprise more than 48% of the population of Pakistan which is nearly half of this state. But due to some conventions and annoying happenings, they are not able to take part in activities as much as men.
+### Android and iPhone
 
+Apple does not let an app send texts or listen for a shake in the background. On an iPhone, Amaan opens
+Messages with the text and everyone's number filled in, and you press Send.
 
-## 😃 Inspiration & Motivation
-The thing that inspired us all to work for women’s empowerment was their capability to perform and deliver, they are as important as men. We as a student, boys, and part of families wanted to contribute to creating a beneficial cause of empowering women and to give them a tap on the shoulder to keep going and not give up!
+| | Android | iPhone |
+|---|---|---|
+| SOS text | Sent for you | You press Send |
+| Safe Shake | Yes | No |
+| Get Home Safe | Repeats by itself | One message at a time |
+| Everything else | Yes | Yes |
 
-For this, we developed a mobile application named **“Amaan” - You deserve to be Safe!**
+### Please know its limits
 
-It is a mobile application developed specifically for women. That lets them take a leap that they can count on someone and we made sure that “SOMEONE” will be none other but their own contacts which they can send alerts, locations, and much more.
+Amaan needs a charged phone with a mobile signal, and texts cost what your plan charges. Some phone makers
+stop background apps to save battery: [dontkillmyapp.com](https://dontkillmyapp.com) shows how to allow
+Amaan. After the phone restarts, open Amaan once to turn Safe Shake back on. If you can call the police, call them.
 
-## 📱 Features
-Following are the features available in Amaan:
-- **Get Home Safe**: Tracking user's location after specific time (Set by the user)
-- **Safe Shake**: Shake mobile device to send SOS alerts even if the app is closed!
-- **Helplines**: Contact nearest police stations, hospitals, fire brigade, pharmacies etc.
+## Build it yourself
 
-And related features to women safety :)
+You need [Flutter](https://docs.flutter.dev/get-started/install) 3.50 or newer, and Android Studio or Xcode.
 
-## 🤔 Features in Future
-- **Safe Audio**: Enable user's device audio for recording, that could be used as an evidence by respective department (e.g Police)
-- **Overcome SMS Charges**: We want to overcome the charges we required to send the SOS SMS in future in collaboration with our Government hopefully.
+```bash
+git clone https://github.com/HassamTalha/Amaan-Women-Safety-App.git
+cd Amaan-Women-Safety-App
+flutter pub get
+flutter run
+```
 
-## ⚒️ Tools & Technology
+To make an APK you can copy to a phone:
 
-- Adobe XD (Ui/Ux Designing)
-- Flutter (Mobile App Development)
+```bash
+flutter build apk --release
+```
 
-## 👀 More Look & Feel
+The file is `build/app/outputs/flutter-apk/app-release.apk`. It is signed with your debug key, which is fine
+for testing. [Use your own key](https://docs.flutter.dev/deployment/android#sign-the-app) before you share it.
 
-Here's what we have developed!
+To try the SOS on an emulator without texting anyone:
 
-<img src="https://user-images.githubusercontent.com/43790152/136709005-0d2444b1-0214-43f1-9a4f-7fc4400164fa.png">
+```bash
+adb emu geo fix 130.8456 -12.4634
+```
 
-<img src="https://user-images.githubusercontent.com/43790152/136709006-f2c5bd98-5c16-4f03-aae2-9449a7a3ddd1.png">
+Then send an SOS to a made-up contact. The emulator accepts the text, but it goes nowhere.
 
-<img src="https://user-images.githubusercontent.com/43790152/136709008-974e5fde-ca20-492c-ae13-131b4c318c1f.png">
+## How it works
 
+```
+lib/core/       what the app does: no screens in here
+lib/screens/    one file per screen
+lib/widgets/    parts that screens share
+packages/amaan_sms/   our own small Android plugin that sends the texts
+```
 
-[download]: https://drive.google.com/file/d/1tEdz0d6l70O9uDjRZzpHKsav-PiPmlan/view?usp=sharing
+- [`safety_service.dart`](lib/core/safety_service.dart) runs in an Android foreground service, in its own
+  isolate. The app and the service share no memory, so both read and write the same small store on the phone.
+- [`shake_detector.dart`](lib/core/shake_detector.dart) wants four hard jolts within two seconds, so
+  that one knock, a drop or a run does not count as a shake. How hard is up to you, in the settings.
+- [`amaan_sms`](packages/amaan_sms) uses Android's own `SmsManager`, and works with no screen open.
+- [`emergency_numbers.dart`](lib/core/emergency_numbers.dart) holds the numbers, checked against
+  [Wikipedia's list](https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers) and Google's
+  [libphonenumber](https://github.com/google/libphonenumber). For a country that is not in the list, the app
+  shows 112 and says that it is not sure.
+
+Run the tests with `flutter test`.
+
+**Google Play:** the store only allows `SEND_SMS` for a few kinds of apps, so read its
+[SMS policy](https://support.google.com/googleplay/android-developer/answer/10208820) before you publish.
+
+## Help out
+
+Fixes and ideas are welcome. Good first steps: correct an emergency number (please link an official source),
+add a women's helpline for your country, or translate the app.
+
+## The team
+
+Amaan began as a Hackfair 2.0 project by the Google Developer Student Club at COMSATS University Islamabad in
+2021: Kanwal Tanveer, Fatima, Mahnoor, Wadood Jamal, Shahzaneer, Zuwanish, Aftab, M. Hamza and
+[Hassam Talha](https://github.com/HassamTalha). It was rebuilt for current phones in December 2026. The 2021
+code is still here under the tag [`v1.0-hackfair-2021`](../../tree/v1.0-hackfair-2021).
+
+The [Poppins](https://github.com/itfoundry/Poppins) font is used under the
+[SIL Open Font License](fonts/OFL.txt).
