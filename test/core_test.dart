@@ -1,3 +1,5 @@
+import 'package:amaan/core/links.dart';
+import 'package:flutter/foundation.dart';
 import 'package:amaan/core/emergency_numbers.dart';
 import 'package:amaan/core/models.dart';
 import 'package:amaan/core/phone_number.dart';
@@ -179,5 +181,14 @@ void main() {
       await Store().setJourney(null);
       expect(await Store().journey, isNull);
     });
+  });
+
+  test('looks for safe places in a map app the phone has', () {
+    debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+    addTearDown(() => debugDefaultTargetPlatformOverride = null);
+    expect(nearbyLink('police station').host, 'maps.apple.com');
+    expect(nearbyLink('police station').queryParameters['q'], 'police station');
+    debugDefaultTargetPlatformOverride = TargetPlatform.android;
+    expect(nearbyLink('hospital').host, 'www.google.com');
   });
 }

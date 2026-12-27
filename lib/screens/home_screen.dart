@@ -345,7 +345,13 @@ class _EmergencyCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(20),
           clipBehavior: Clip.antiAlias,
           child: InkWell(
-            onTap: () => openDialler(number),
+            onTap: () async {
+              if (await openDialler(number) || !context.mounted) return;
+              showMessage(
+                context,
+                'This device cannot make calls. Use a phone to call $number.',
+              );
+            },
             child: Ink(
               width: 264,
               padding: const EdgeInsets.all(16),
@@ -428,7 +434,10 @@ class _SafePlaces extends StatelessWidget {
             Expanded(
               child: InkWell(
                 borderRadius: BorderRadius.circular(16),
-                onTap: () => openNearby(search),
+                onTap: () async {
+                  if (await openNearby(search) || !context.mounted) return;
+                  showMessage(context, 'Your map app did not open.');
+                },
                 child: Padding(
                   padding: const EdgeInsets.symmetric(vertical: 8),
                   child: Column(
