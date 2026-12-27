@@ -36,7 +36,7 @@ Amaan needs a charged phone with a mobile signal, and texts cost what your plan 
 stop background apps to save battery: [dontkillmyapp.com](https://dontkillmyapp.com) shows how to allow
 Amaan. After the phone restarts, open Amaan once to turn Safe Shake back on. If you can call the police, call them.
 
-## Where it started: V1 (2021)
+## <img height="28" src="docs/v1/logo.webp" alt=""> Where it started: V1 (2021)
 
 The first version, made for Hackfair 2.0. Phone numbers in the pictures are blurred.
 
