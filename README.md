@@ -36,6 +36,18 @@ Amaan needs a charged phone with a mobile signal, and texts cost what your plan 
 stop background apps to save battery: [dontkillmyapp.com](https://dontkillmyapp.com) shows how to allow
 Amaan. After the phone restarts, open Amaan once to turn Safe Shake back on. If you can call the police, call them.
 
+## Where it started: V1 (2021)
+
+The first version, made for Hackfair 2.0. Phone numbers in the pictures are blurred.
+
+<p align="center"><img src="docs/v1/1.webp" alt="Amaan V1: start screen, settings and home screen"></p>
+
+<p align="center"><img src="docs/v1/2.webp" alt="Amaan V1: PIN, home screen, start screen, settings and SOS contacts"></p>
+
+<p align="center"><img src="docs/v1/3.webp" alt="Amaan V1: start screen, home screen, police helpline and PIN"></p>
+
+<p align="center"><img src="docs/v1/4.webp" alt="Amaan V1: nearby hospitals, police helpline, home screen, settings and PIN"></p>
+
 ## Build it yourself
 
 You need [Flutter](https://docs.flutter.dev/get-started/install) 3.50 or newer, and Android Studio or Xcode.
